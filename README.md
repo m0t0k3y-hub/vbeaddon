@@ -162,3 +162,7 @@ uv run python lint_sources.py <ソースフォルダ> [--json] [--fail-on error|
 | `compile_project` が `up_to_date` | コンパイル済みで再実行不要(コードを編集すると再び `ok` / `error` になる) |
 | `run_macro` が `timeout` | マクロが動き続けている。アプリ上で `Ctrl+Break` |
 | 履歴を戻したい | `list_snapshots` → `restore_snapshot`(確認のうえ) |
+
+## 8. ライセンス
+
+[MIT License](LICENSE)
