@@ -7,6 +7,8 @@ Python(pywin32 の COM / VBIDE)で動き、Claude Code の契約をそのまま�
 - Claude 向けの作業ルール雛形: [`templates/CLAUDE.md`](templates/CLAUDE.md)
 - 定型プロンプト(スラッシュコマンド): [`templates/commands/`](templates/commands)
 
+> **利用範囲: 社内利用限定**です(社外への配布・公開はしないでください)。無保証で、使用の結果(ブックやコードの変更を含む)は利用者の責任です。重要なブックは、必ずコピーとバックアップを取ってから扱ってください。
+
 ## 1. 準備
 
 | 項目 | 内容 |
