@@ -1,0 +1,39 @@
+#!/bin/sh
+# VBA ソースのコミット前チェック(雛形)。
+#
+# 設置:   このファイルを <リポジトリ>/.git/hooks/pre-commit にコピーする(Git for Windows の sh で動く)。
+# 設定:   環境変数で上書きできる。
+#           VBE_MCP_DIR  vbe-mcp(このツール)を置いたフォルダ。必須(未設定ならチェックをスキップする)
+#           VBE_SRC_DIR  リポジトリ直下から見たソースフォルダ。既定 src
+#           VBE_LINT_FAIL_ON  error(既定) | warn
+# 動作:   lint_sources.py が error(パスワード等の直書き候補・cp932 で表せない文字・UTF-8 でないファイル)を
+#         見つけたらコミットを止める。ソースフォルダが無いリポジトリでは何もしない。
+# 一時的に飛ばす: git commit --no-verify (使うときは理由を残すこと)
+
+VBE_MCP_DIR="${VBE_MCP_DIR:-}"
+VBE_SRC_DIR="${VBE_SRC_DIR:-src}"
+VBE_LINT_FAIL_ON="${VBE_LINT_FAIL_ON:-error}"
+
+ROOT="$(git rev-parse --show-toplevel)" || exit 1
+SRC="$ROOT/$VBE_SRC_DIR"
+
+[ -d "$SRC" ] || exit 0
+
+if [ -z "$VBE_MCP_DIR" ] || [ ! -f "$VBE_MCP_DIR/lint_sources.py" ]; then
+  echo "pre-commit: 環境変数 VBE_MCP_DIR(vbe-mcp を置いたフォルダ)が未設定、または lint_sources.py が見つかりません。VBA ソースのチェックをスキップします。" >&2
+  exit 0
+fi
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "pre-commit: uv が見つかりません。VBA ソースのチェックをスキップします。" >&2
+  exit 0
+fi
+
+uv run --directory "$VBE_MCP_DIR" python lint_sources.py "$SRC" --no-info --fail-on "$VBE_LINT_FAIL_ON"
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "" >&2
+  echo "pre-commit: VBA ソースのチェックで ${VBE_LINT_FAIL_ON} 以上の指摘があるため、コミットを止めました。" >&2
+  echo "           内容を直してから再度コミットしてください(飛ばす場合は --no-verify)。" >&2
+fi
+exit $status

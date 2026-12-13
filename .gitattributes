@@ -1,0 +1,2 @@
+# コミット前フックは sh で動かすので、改行は常に LF にする(CRLF だと #!/bin/sh が動かない)
+templates/pre-commit text eol=lf

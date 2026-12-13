@@ -1,0 +1,14 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# 検証用のブック(顧客の資料が入っていることがあるので配布しない)
+sample/
+
+# ツールが作る作業用ファイル
+*_vbe_history/
+.vbe-sync.json
+
+# Claude Code のローカル設定
+.claude/settings.local.json
